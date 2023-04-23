@@ -7,7 +7,7 @@ A very useful tool is the [tree-sitter playground plugin](https://github.com/nvi
 Currently, each indented statement is encoded as a `blk` node. The `blk` node had a header, some attributes like values or a cardinality, and a free number of children. The header is the content of the block it can be any UVL fragment, like an expression or a feature declaration.
 As an example we now add a new binary minimal operator `a ^ b = min(a,b)`.
 To add a new we have to add it to the 'binary_expr' rule with precedence:
-```
+```js
     binary_expr: $ => choice(
             ...
             op2("^", PREC.min, $), 
@@ -19,7 +19,7 @@ After the tree-sitter parser works, we have to update the AST parser that turns 
 The conversion is done via a recursive visitor that iterates depth first over the whole tree. This is done with [tree-sitters cursor API](https://tree-sitter.github.io/tree-sitter/using-parsers).
 Sections of the green tree that cannot be parsed correctly are skipped.
 To add our new power operator we have to add to the AST and parse it:
-```
+```rust
 //src/ast/def.rs
 pub enum NumericOP {
     Add,
@@ -46,7 +46,7 @@ There are two kinds of type resolution one is done on the AST the other is
 done directly on the tree-sitter tree and tries to guess the type even if there are syntax errors.
 This is useful for "goto definitions" and "find references" requests when syntax errors don't allow normal AST parsing.
 To update the tree-sitter type resolution change the `estimate_types` types function like this:
-```
+```rust
  match node.kind() {
         ...
         "binary_expr" => {
@@ -66,7 +66,7 @@ Modulo usually only supports numbers since all other `NumericOP` operators also 
 Linked UVL files or modules are converted to SMT-lib as a high level IR.
 This is done via depth iteration starting from some root file instance. Each time we encounter a feature a new variable is introduced, likewise constraints and groups create new asserts on these variables.
 For our new min operator to work we have to translate it to SMT-lib. This is done in `smt/smt_lib.rs`
-```
+``` rust
 fn translate_expr(decl: &ast::ExprDecl, m: InstanceID, builder: &mut SMTBuilder) -> (Expr, Type) {
     match &decl.content {
         ast::Expr::Number(n) => (Expr::Real(*n), Type::Real),
@@ -77,7 +77,7 @@ fn translate_expr(decl: &ast::ExprDecl, m: InstanceID, builder: &mut SMTBuilder)
             let (rhs, rty) = translate_expr(rhs, m, builder);
             let expr = match op {
                ...                        //             IF                         THEN         ELSE
-               ast::NumericOP::Min =>Expr::Ite(Expr::Greater(vec![lhs,rhs]).into(),rhs.into(),lhs.into()) //Translate min to SMT-lib 
+               ast::NumericOP::Min =>Expr::Ite(Expr::Greater(vec![lhs,rhs]).into(),rhs.into(),lhs.into()) 
             };
             (expr, Type::Real)
         }
