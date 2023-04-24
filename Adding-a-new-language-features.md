@@ -6,7 +6,7 @@ Tree-sitter has excellent [documentation](https://tree-sitter.github.io/tree-sit
 A very useful tool is the [tree-sitter playground plugin](https://github.com/nvim-treesitter/playground) for neovim as it supports live editing while viewing the syntax tree.
 Currently, each indented statement is encoded as a `blk` node. The `blk` node has a header, some attributes like values or cardinality, and a free number of children. The header is the content of the block it can be any UVL fragment, like an expression or a feature declaration.
 As an example, we now add a new binary minimal operator `a ^ b = min(a,b)`.
-To add a new we have to add it to the 'binary_expr' rule with precedence:
+To add the operator we have to add it to the 'binary_expr' rule with precedence:
 ```js
     binary_expr: $ => choice(
             ...
