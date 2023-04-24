@@ -65,7 +65,7 @@ The AST type-resolution is used when linking UVL files.
 Since all other `NumericOP` operators assume numbers we don't have to update anything for the AST resolving.
 # Add SMT support
 Linked UVL files or modules are converted to SMT-lib as a high-level IR.
-This is done via depth iteration starting from some root file instance. Each time we encounter a feature a new variable is introduced, likewise constraints and groups create new asserts on these variables.
+This is done via depth first iteration starting from some root file instance. Each time we encounter a feature a new variable is introduced, likewise constraints and groups create new asserts on these variables.
 For our new min operator to work we have to translate it to SMT-lib. This is done in `smt/smt_lib.rs`
 ``` rust
 fn translate_expr(decl: &ast::ExprDecl, m: InstanceID, builder: &mut SMTBuilder) -> (Expr, Type) {
