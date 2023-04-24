@@ -17,7 +17,7 @@ And add the precedence to the `PREC` table.
 Now we can regenerate the tree-sitter grammar with `tree-sitter generate`
 # Update the AST parser
 After the tree-sitter parser works, we have to update the AST parser that turns the tree-sitter tree (green tree) into the AST tree (red tree).  
-The conversion is done via a recursive visitor that iterates depth first over the whole tree. This is done with [tree-sitters cursor API](https://tree-sitter.github.io/tree-sitter/using-parsers).
+The conversion is done via a recursive visitor that iterates depth first over the whole tree. This is done with the [tree-sitters cursor API](https://tree-sitter.github.io/tree-sitter/using-parsers).
 Sections of the green tree that cannot be parsed correctly are skipped.
 To add our new power operator we have to add to the AST and parse it:
 ```rust
