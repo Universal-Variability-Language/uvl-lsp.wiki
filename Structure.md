@@ -1,4 +1,4 @@
-The server is generally written in an asynchronous tokio application.
+The server is written as a asynchronous tokio application.
 The following list shows the different subsystems of the server:
 - LSP lifecycle 
   - main.rs - LSP json-rpc interface with tower, system initialization etc.
