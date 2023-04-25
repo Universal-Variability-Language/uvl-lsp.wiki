@@ -23,7 +23,7 @@ The following list shows the different subsystems of the server:
 - SMT
    - core/module.rs: Module is a uvl instance containing all sub instances of an arbitrary root file. 
    - smt/parse.rs: Turn smt-lib strings to rust. (currently incomplete)
-   - smt/smt_lib.rs: SMTModule: A SMT-lib module equivalent to some UVL source module. uvl2smt: Turn some uvl module into a SMTModule.   
+   - smt/smt_lib.rs: SMTModule: A smt-lib module equivalent to some UVL source module. uvl2smt: Turn some uvl module into a SMTModule.   
    -  smt/smt.rs: SmtSolver: Z3 process interface(over stdio).  check_handler: Runs smt-analysis on new files when the Rootgraph changes. web_view_handler runs smt-analysis on configurations.
 - Configuration:
    - core/config.rs: Common config parsing and lifecycle utils.
