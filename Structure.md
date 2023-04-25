@@ -18,7 +18,7 @@ The following list shows the different subsystems of the server:
       - core/ast/visitor.rs - Util functions and traits for the transformer
       - core/ast.rs - AstDocument: main interface to the AST ECS. 
   - name resolution and type checking
-    - core/resolve.rs - resolve_file: AST type resolving for an AstDocument
+    - core/resolve.rs - resolve_file: Type resolving for an AstDocument, resolve_*: nameresultion under various conditions.
 - SMT
    - core/module.rs: Module is a uvl instance containing all sub instances of an arbitrary root file. 
    - smt/parse.rs: Turn smt-lib strings to rust. (currently incomplete)
