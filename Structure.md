@@ -14,7 +14,7 @@ The following list shows the different subsystems of the server:
       - core/parse.rs
       - core/query.rs
   - green tree to red tree(AST ECS) transformer
-      - core/ast/def.rs - Common AST types, AstDocument.
+      - core/ast/def.rs - Common AST types.
       - core/ast/transform.rs - The transformer implementation
       - core/ast/visitor.rs - Util functions and traits for the transformer
       - core/ast.rs - AstDocument: main interface to the AST ECS. 
