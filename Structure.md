@@ -4,7 +4,8 @@ The following list shows the different subsystems of the server:
   - main.rs - LSP json-rpc interface with tower, system initialization etc.
   - core/cache.rs - Find files control what files need to be relinked
   - core/document.rs - File update logic
-  - core/pipeline.rs - Pipeline: multi-stage compiler, it provides access to files in various compilation stages.
+  - core/pipeline.rs - Pipeline: multi-stage compiler, it provides access to files in various compilation stages. Constists of 
+      multiple subsystems like: green tree parsing, linking, error reporting, smt checking etc.
   - core/semantic.rs - Contains a central struct RootGraph. 
      This struct includes the latest linked uvl and config files, it can be thought of as a snapshot of all related documents.
      It can be accessed through the pipeline.
